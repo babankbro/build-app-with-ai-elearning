@@ -1,0 +1,152 @@
+{
+  "moduleId": "07",
+  "title": "Go Online & Check Your Work",
+  "titleTh": "ส่งขึ้นออนไลน์และตรวจงาน",
+  "timeMinutes": 10,
+  "questions": [
+    {
+      "id": 1,
+      "question": "ลำดับใดถูกต้อง",
+      "choices": [
+        {
+          "key": "ก",
+          "text": "push → commit → deploy"
+        },
+        {
+          "key": "ข",
+          "text": "commit → push → Vercel deploy"
+        },
+        {
+          "key": "ค",
+          "text": "deploy → commit → push"
+        },
+        {
+          "key": "ง",
+          "text": "clone → deploy → commit"
+        }
+      ],
+      "answer": "ข",
+      "explanation": "บันทึกการแก้ไขในเครื่องก่อน (commit) ส่งขึ้น GitHub (push) แล้ว Vercel ดึงไปเผยแพร่"
+    },
+    {
+      "id": 2,
+      "question": "สิ่งใดต้องตรวจทุกครั้งก่อน push ขึ้น repo แบบ Public",
+      "choices": [
+        {
+          "key": "ก",
+          "text": "ขนาดของไฟล์ CSS"
+        },
+        {
+          "key": "ข",
+          "text": "ไม่มีข้อมูลส่วนบุคคลหรือรหัสผ่านในไฟล์"
+        },
+        {
+          "key": "ค",
+          "text": "จำนวนบรรทัดของโค้ด"
+        },
+        {
+          "key": "ง",
+          "text": "ชื่อ branch"
+        }
+      ],
+      "answer": "ข",
+      "explanation": "repo สาธารณะทุกคนเห็น และสิ่งที่เผยแพร่ไปแล้วอาจถูกคัดลอกไว้แม้ลบภายหลัง"
+    },
+    {
+      "id": 3,
+      "question": "เว็บโจทย์ 3 อยู่ในโฟลเดอร์ web ของ repo ต้องตั้งค่าใดใน Vercel",
+      "choices": [
+        {
+          "key": "ก",
+          "text": "ไม่ต้องตั้งค่า"
+        },
+        {
+          "key": "ข",
+          "text": "Root Directory = web"
+        },
+        {
+          "key": "ค",
+          "text": "เปลี่ยนชื่อ repo"
+        },
+        {
+          "key": "ง",
+          "text": "ติดตั้ง Docker"
+        }
+      ],
+      "answer": "ข",
+      "explanation": "Vercel มองหา index.html ที่ชั้นบนสุด ถ้าเว็บอยู่ในโฟลเดอร์ย่อยต้องบอก Root Directory"
+    },
+    {
+      "id": 4,
+      "question": "สร้าง repo ใหม่โดยติ๊ก Add a README แล้ว push ครั้งแรกถูกปฏิเสธ เพราะอะไร",
+      "choices": [
+        {
+          "key": "ก",
+          "text": "ชื่อ repo ยาวเกินไป"
+        },
+        {
+          "key": "ข",
+          "text": "repo บน GitHub มี commit ที่ในเครื่องไม่มี จึงไม่ตรงกัน"
+        },
+        {
+          "key": "ค",
+          "text": "Vercel ยังไม่เชื่อม"
+        },
+        {
+          "key": "ง",
+          "text": "Node.js รุ่นเก่า"
+        }
+      ],
+      "answer": "ข",
+      "explanation": "ให้สร้าง repo ว่างโดยไม่ติ๊ก README เพื่อให้ push ครั้งแรกผ่าน"
+    },
+    {
+      "id": 5,
+      "question": "หลังเชื่อม Vercel กับ repo แล้ว เมื่อ push การแก้ไขใหม่จะเกิดอะไรขึ้น",
+      "choices": [
+        {
+          "key": "ก",
+          "text": "ต้องกด Deploy เองทุกครั้ง"
+        },
+        {
+          "key": "ข",
+          "text": "Vercel build และเผยแพร่ใหม่เอง ลิงก์เดิมแสดงเว็บรุ่นใหม่"
+        },
+        {
+          "key": "ค",
+          "text": "ต้องสร้างโปรเจกต์ใหม่"
+        },
+        {
+          "key": "ง",
+          "text": "เว็บถูกลบ"
+        }
+      ],
+      "answer": "ข",
+      "explanation": "Vercel ติดตาม repo และ deploy อัตโนมัติเมื่อมี commit ใหม่"
+    },
+    {
+      "id": 6,
+      "question": "เหตุใดเว็บทั้ง 3 โจทย์จึงรันใน Docker ด้วย nginx ได้",
+      "choices": [
+        {
+          "key": "ก",
+          "text": "เพราะใช้ฐานข้อมูลเดียวกัน"
+        },
+        {
+          "key": "ข",
+          "text": "เพราะเป็นเว็บ static ที่มีแต่ไฟล์ จึงเสิร์ฟด้วยเว็บเซิร์ฟเวอร์ใดก็ได้"
+        },
+        {
+          "key": "ค",
+          "text": "เพราะ Antigravity ติดตั้ง nginx ให้"
+        },
+        {
+          "key": "ง",
+          "text": "เพราะใช้ Next.js ทุกโจทย์"
+        }
+      ],
+      "answer": "ข",
+      "explanation": "เว็บ static ไม่ต้องมีโปรแกรมหลังบ้าน nginx เพียงส่งไฟล์ให้เบราว์เซอร์"
+    }
+  ]
+}
