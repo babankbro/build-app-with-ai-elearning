@@ -1,7 +1,7 @@
 "use client";
 
 import { BOOKINGS, CAPACITY, CONFLICTS, GRANTS, ROOMS } from "@/lib/slides-data";
-import { C, Card, Checks, Count, Flow, Icon, PromptBox, R, ROOM_COLORS, Shot, Tag, type SlideDef } from "./kit";
+import { C, Card, Checks, Count, Flow, Icon, Logo, PromptBox, R, ROOM_COLORS, Shot, Tag, type SlideDef } from "./kit";
 
 const h2 = { fontSize: 30, fontWeight: 700, color: C.ink, margin: 0 } as const;
 const p = { fontSize: 22, lineHeight: 1.55, color: C.muted, margin: 0 } as const;
@@ -744,6 +744,9 @@ export const SLIDES_B: SlideDef[] = [
     render: (s) => (
       <div style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
         <div style={{ position: "relative", width: 1100, height: 480 }}>
+          <div style={{ position: "absolute", right: 0, top: 0, display: "flex", alignItems: "center", gap: 10, fontSize: 22, fontWeight: 700, color: C.ink }}>
+            <Logo name="obsidian" size={44} /> Obsidian vault
+          </div>
           <svg width="1100" height="480" style={{ position: "absolute", inset: 0 }}>
             {LINKS.map(([a, b], i) => {
               const A = NOTES.find((n) => n.id === a)!;
@@ -833,9 +836,9 @@ export const SLIDES_B: SlideDef[] = [
           at={0}
           items={[
             { icon: "folder", title: "โฟลเดอร์ในเครื่อง", sub: "เว็บที่ทำเสร็จ", color: C.navy },
-            { icon: "check", title: "git commit", sub: "บันทึกการแก้ไข", color: C.blue },
-            { icon: "git", title: "git push", sub: "ขึ้น GitHub", color: C.blue },
-            { icon: "cloud", title: "Vercel", sub: "build และเผยแพร่เอง", color: C.navy },
+            { icon: "logo:git", title: "git commit", sub: "บันทึกการแก้ไข", color: C.blue },
+            { icon: "logo:github", title: "git push", sub: "ขึ้น GitHub", color: C.blue },
+            { icon: "logo:vercel", title: "Vercel", sub: "build และเผยแพร่เอง", color: C.navy },
             { icon: "phone", title: "ลิงก์ vercel.app", sub: "เปิดจากมือถือได้", color: C.red },
           ]}
         />

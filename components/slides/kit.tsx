@@ -140,7 +140,14 @@ export function Tag({ children, color = C.blue, soft = C.blueSoft, style }: { ch
 }
 
 /** ไอคอนเส้นแบบง่าย วาดด้วย SVG */
+/** โลโก้จริงของเครื่องมือ (ไฟล์ใน public/images/logos) */
+export function Logo({ name, size = 44, style }: { name: string; size?: number; style?: CSSProperties }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/images/logos/${name}.svg`} alt={name} width={size} height={size} style={{ display: "inline-block", verticalAlign: "middle", ...style }} />;
+}
+
 export function Icon({ name, size = 44, color = C.blue }: { name: string; size?: number; color?: string }) {
+  if (name.startsWith("logo:")) return <Logo name={name.slice(5)} size={size} />;
   const p: Record<string, ReactNode> = {
     doc: <><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></>,
     table: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M9 4v16M15 4v16" /></>,

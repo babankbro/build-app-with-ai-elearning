@@ -189,16 +189,17 @@ export const SLIDES_A: SlideDef[] = [
     render: (s) => (
       <div style={{ height: "100%", display: "flex", gap: 20, alignItems: "center" }}>
         {[
-          { n: "1", t: "clone template", from: "โปรเจกต์บน GitHub", fit: "เนื้อหาที่ต้องอ่านและค้น", web: "คู่มือบริการของหน่วยงาน", icon: "git", c: C.blue, img: "/images/e1/p1-05-home.jpg" },
+          { n: "1", t: "clone template", from: "โปรเจกต์บน GitHub", fit: "เนื้อหาที่ต้องอ่านและค้น", web: "คู่มือบริการของหน่วยงาน", icon: "logo:github", c: C.blue, img: "/images/e1/p1-05-home.jpg" },
           { n: "2", t: "สร้างจากศูนย์", from: "ไฟล์ CSV หนึ่งไฟล์", fit: "ข้อมูลตาราง หาสิ่งผิดปกติ", web: "ตารางการใช้ห้องประชุม", icon: "table", c: C.red, img: "/images/e2/p2-final.jpg" },
-          { n: "3", t: "เขียนความรู้ก่อน", from: "โน้ตใน Obsidian", fit: "งานมีกติกาเฉพาะ", web: "ทุนวิจัยที่เปิดรับ", icon: "note", c: C.navy, img: "/images/e3/p3-web.jpg" },
+          { n: "3", t: "เขียนความรู้ก่อน", from: "โน้ตใน Obsidian", fit: "งานมีกติกาเฉพาะ", web: "ทุนวิจัยที่เปิดรับ", icon: "logo:obsidian", c: C.navy, img: "/images/e3/p3-web.jpg" },
         ].map((x, i) => (
           <R key={x.n} at={i + 1} step={s} style={{ flex: 1 }}>
             <Card accent={x.c} style={{ padding: 0, overflow: "hidden" }}>
               <div style={{ padding: "16px 20px 12px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <span style={{ width: 54, height: 54, borderRadius: 14, background: x.c, color: "#fff", fontSize: 32, fontWeight: 700, display: "grid", placeItems: "center" }}>{x.n}</span>
-                  <span style={{ fontSize: 29, fontWeight: 700, color: C.ink }}>{x.t}</span>
+                  <span style={{ fontSize: 29, fontWeight: 700, color: C.ink, flex: 1 }}>{x.t}</span>
+                  {x.icon.startsWith("logo:") && <Icon name={x.icon} size={40} />}
                 </div>
                 <div style={{ fontSize: 20, color: C.muted, marginTop: 12, lineHeight: 1.6 }}>
                   เริ่มจาก <b style={{ color: C.ink }}>{x.from}</b>
@@ -236,11 +237,11 @@ export const SLIDES_A: SlideDef[] = [
           step={s}
           at={1}
           items={[
-            { icon: "note", title: "Obsidian", sub: "เขียนความรู้เป็นโน้ต", color: C.navy },
-            { icon: "folder", title: "content", sub: "เนื้อหาแยกจากโค้ด", color: C.blue },
-            { icon: "code", title: "โค้ดของเว็บ", sub: "อ่านเนื้อหามาแสดง", color: C.blue },
-            { icon: "git", title: "GitHub", sub: "เก็บโค้ดและประวัติ", color: C.navy },
-            { icon: "cloud", title: "Vercel", sub: "เผยแพร่เองเมื่อ push", color: C.red },
+            { icon: "logo:obsidian", title: "Obsidian", sub: "เขียนความรู้เป็นโน้ต", color: C.navy },
+            { icon: "logo:markdown", title: "content", sub: "ไฟล์ Markdown แยกจากโค้ด", color: C.blue },
+            { icon: "logo:nextdotjs", title: "โค้ดของเว็บ", sub: "Next.js อ่านเนื้อหามาแสดง", color: C.blue },
+            { icon: "logo:github", title: "GitHub", sub: "เก็บโค้ดและประวัติ", color: C.navy },
+            { icon: "logo:vercel", title: "Vercel", sub: "เผยแพร่เองเมื่อ push", color: C.red },
           ]}
         />
         <R at={2} step={s}>
@@ -315,16 +316,16 @@ export const SLIDES_A: SlideDef[] = [
       <div style={{ height: "100%", display: "flex", flexDirection: "column", gap: 22, justifyContent: "center" }}>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
           {[
-            ["Antigravity", "ผู้ช่วย AI", "chat", C.red],
-            ["Node.js", "รันและ build เว็บ", "code", C.blue],
-            ["Git", "clone และ push", "git", C.navy],
-            ["Obsidian", "โน้ตความรู้", "note", C.navy],
-            ["GitHub", "ที่เก็บโค้ด", "folder", C.blue],
-            ["Vercel", "เผยแพร่เว็บ", "cloud", C.blue],
+            ["Antigravity", "ผู้ช่วย AI", "logo:antigravity", C.red],
+            ["Node.js", "รันและ build เว็บ", "logo:nodedotjs", C.blue],
+            ["Git", "clone และ push", "logo:git", C.navy],
+            ["Obsidian", "โน้ตความรู้", "logo:obsidian", C.navy],
+            ["GitHub", "ที่เก็บโค้ด", "logo:github", C.blue],
+            ["Vercel", "เผยแพร่เว็บ", "logo:vercel", C.blue],
           ].map(([t, d, icon, c], i) => (
             <R key={t} step={s} delay={i * 110} from="scale">
-              <Card style={{ width: 173, textAlign: "center", padding: "14px 8px" }}>
-                <Icon name={icon} color={c} size={46} />
+              <Card style={{ width: 173, textAlign: "center", padding: "18px 8px 14px" }}>
+                <Icon name={icon} color={c} size={64} />
                 <div style={{ fontSize: 23, fontWeight: 700, color: C.ink }}>{t}</div>
                 <div style={{ fontSize: 17, color: C.muted }}>{d}</div>
               </Card>
@@ -489,7 +490,7 @@ export const SLIDES_A: SlideDef[] = [
           <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
             <Card accent={C.navy} style={{ width: 330 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <Icon name="git" color={C.navy} size={40} />
+                <Icon name="logo:github" size={40} />
                 <b style={{ fontSize: 23 }}>GitHub</b>
               </div>
               <div style={{ fontSize: 18, color: C.muted, margin: "4px 0 8px" }}>service-guide-template</div>
