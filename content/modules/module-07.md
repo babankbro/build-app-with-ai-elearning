@@ -9,6 +9,8 @@
 
 ## 1. จากเครื่องเราไปถึงลิงก์ออนไลน์
 
+<div class="logo-strip"><span><img src="/images/logos/git.svg" alt="Git">Git</span><span><img src="/images/logos/github.svg" alt="GitHub">GitHub</span><span><img src="/images/logos/vercel.svg" alt="Vercel">Vercel</span><span><img src="/images/logos/docker.svg" alt="Docker">Docker</span></div>
+
 ```mermaid
 flowchart LR
   A["โฟลเดอร์ในเครื่อง"] -- "git commit" --> B["ประวัติในเครื่อง"]
@@ -20,7 +22,7 @@ flowchart LR
 - **push** คือส่ง commit ขึ้น GitHub
 - **Vercel** ดึงโค้ดจาก GitHub ไปเผยแพร่ และทำซ้ำเองทุกครั้งที่ push
 
-## 2. ส่งขึ้น GitHub
+## 2. ![GitHub](/images/logos/github.svg)ส่งขึ้น GitHub
 
 1. ที่ `github.com` กด **New repository** ตั้งชื่อ เลือก **Public** และ **ไม่ติ๊ก** Add a README
 2. คัดลอกที่อยู่ repo ใหม่
@@ -46,7 +48,7 @@ git push -u origin main
 > [!WARNING]
 > repo แบบ Public ทุกคนเห็น ก่อน push ตรวจว่าไม่มีชื่อบุคคล เลขประจำตัว เบอร์โทรส่วนตัว รหัสผ่าน หรือไฟล์ในโฟลเดอร์ `raw` ที่ยังไม่ได้ลบข้อมูลส่วนบุคคล
 
-## 3. เผยแพร่ด้วย Vercel
+## 3. ![Vercel](/images/logos/vercel.svg)เผยแพร่ด้วย Vercel
 
 1. ที่ `vercel.com` กด **Add New → Project**
 2. เลือก repo แล้วกด **Deploy**
@@ -58,7 +60,7 @@ git push -u origin main
 | โจทย์ 2 (3 ไฟล์) | ไม่ต้องตั้งค่า `index.html` ต้องอยู่ชั้นบนสุดของ repo |
 | โจทย์ 3 (เว็บอยู่ในโฟลเดอร์ `web`) | ตั้ง **Root Directory = web** |
 
-## 4. รันใน Docker ด้วย nginx
+## 4. ![Docker](/images/logos/docker.svg)รันใน Docker ด้วย nginx
 
 เว็บทั้ง 3 โจทย์เป็นไฟล์ static จึงให้ AI สร้าง Dockerfile ได้ด้วยคำสั่งเดียว
 

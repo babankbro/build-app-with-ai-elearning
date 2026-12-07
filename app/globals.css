@@ -255,3 +255,46 @@ article details[open] > summary {
   border-image: linear-gradient(90deg, #1a73c8 0%, #1a73c8 55%, #8e1518 100%) 1;
   border-bottom-width: 2px;
 }
+
+/* โลโก้เครื่องมือในเนื้อหาบทเรียน */
+.tool-logo {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.4em;
+  padding: 2px;
+  vertical-align: -0.35em;
+  background: #fff;
+  border-radius: 6px;
+}
+.logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.logo-strip > span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 6.5rem;
+  padding: 0.85rem 0.75rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #152849;
+  background: #fff;
+  border: 1px solid #d5e0ee;
+  border-radius: 0.9rem;
+}
+.dark .logo-strip > span {
+  color: #e6eefb;
+  background: #13264b;
+  border-color: #1d3157;
+}
+.logo-strip .tool-logo {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 4px;
+}

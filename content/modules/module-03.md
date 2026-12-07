@@ -7,7 +7,9 @@
 
 ## 1. template มีอะไรให้
 
-template นี้ย่อมาจากเว็บรายวิชาที่ใช้สอนจริง เหลือเฉพาะโครงเว็บ เมนู ช่องค้นหา และตัวอ่าน Markdown อยู่ที่ [github.com/babankbro/service-guide-template](https://github.com/babankbro/service-guide-template)
+<div class="logo-strip"><span><img src="/images/logos/github.svg" alt="GitHub">GitHub</span><span><img src="/images/logos/git.svg" alt="Git">Git</span><span><img src="/images/logos/nextdotjs.svg" alt="Next.js">Next.js</span><span><img src="/images/logos/tailwindcss.svg" alt="Tailwind CSS">Tailwind CSS</span><span><img src="/images/logos/markdown.svg" alt="Markdown">Markdown</span><span><img src="/images/logos/antigravity.svg" alt="Antigravity">Antigravity</span></div>
+
+template นี้ย่อมาจากเว็บรายวิชาที่ใช้สอนจริง เหลือเฉพาะโครงเว็บ เมนู ช่องค้นหา และตัวอ่าน Markdown อยู่ที่ ![GitHub](/images/logos/github.svg)[github.com/babankbro/service-guide-template](https://github.com/babankbro/service-guide-template)
 
 ![หน้าแรกของ template ก่อนแก้: 4 บริการตัวอย่าง 4 หมวด เมนูด้านซ้าย และช่องค้นหาด้านบน](/images/e1/p1-00-home.jpg)
 

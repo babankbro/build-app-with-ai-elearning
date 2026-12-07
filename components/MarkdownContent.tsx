@@ -184,7 +184,12 @@ const components: Components = {
     </code>
   ),
   // markdown วางรูปไว้ใน <p> จึงใช้ <span> แบบ block แทน <figure> เพื่อให้ HTML ถูกต้อง
-  img: ({ src, alt }) => (
+  img: ({ src, alt }) =>
+    typeof src === "string" && src.startsWith("/images/logos/") ? (
+      // โลโก้เครื่องมือ: วางในบรรทัด ไม่มีคำบรรยายใต้ภาพ
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={src} alt={alt ?? ""} className="tool-logo" />
+    ) : (
     <span className="block my-6">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

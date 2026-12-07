@@ -6,16 +6,18 @@
 
 ## 1. รายการเครื่องมือ
 
+<div class="logo-strip"><span><img src="/images/logos/antigravity.svg" alt="Antigravity">Antigravity</span><span><img src="/images/logos/nodedotjs.svg" alt="Node.js">Node.js</span><span><img src="/images/logos/git.svg" alt="Git">Git</span><span><img src="/images/logos/obsidian.svg" alt="Obsidian">Obsidian</span><span><img src="/images/logos/googlechrome.svg" alt="Chrome">Chrome</span><span><img src="/images/logos/github.svg" alt="GitHub">GitHub</span><span><img src="/images/logos/vercel.svg" alt="Vercel">Vercel</span><span><img src="/images/logos/docker.svg" alt="Docker">Docker</span></div>
+
 | เครื่องมือ | ใช้ทำอะไร | ใช้ในโจทย์ | ได้จาก | ตรวจว่าพร้อม |
 |---|---|---|---|---|
-| **Antigravity** | ผู้ช่วย AI ที่สร้างและแก้ไฟล์ในโฟลเดอร์ของเรา และรันคำสั่งให้ | 1 2 3 | `antigravity.google/download` | เข้าสู่ระบบด้วย Gmail ส่วนตัว เห็นช่องพิมพ์คำสั่ง |
-| **Node.js** รุ่น LTS | รันเว็บในเครื่อง และ build เว็บโจทย์ 1 | 1 2 3 | `nodejs.org` | `node -v` ได้ v22.13 ขึ้นไป |
-| **Git** | clone โปรเจกต์ และส่งโค้ดขึ้น GitHub | 1 2 3 | `git-scm.com` | `git --version` ได้เลขรุ่น |
-| **Obsidian** | เขียนและอ่านโน้ตความรู้ของงาน | 3 | `obsidian.md` | เปิดโฟลเดอร์เป็น vault ได้ |
-| **Google Chrome** | เปิดเว็บ และดูขนาดมือถือด้วย F12 | 1 2 3 | `google.com/chrome` | เปิด `localhost:3000` ได้ |
-| บัญชี **GitHub** | ที่เก็บโค้ดออนไลน์ | ส่งงาน | `github.com` | เข้าสู่ระบบได้ |
-| บัญชี **Vercel** | เผยแพร่เว็บให้ได้ลิงก์ | ส่งงาน | `vercel.com` | เข้าด้วยบัญชี GitHub ได้ |
-| **Docker Desktop** | รันเว็บใน container | ท้ายวัน | `docker.com` | `docker run hello-world` |
+| ![Antigravity](/images/logos/antigravity.svg)**Antigravity** | ผู้ช่วย AI ที่สร้างและแก้ไฟล์ในโฟลเดอร์ของเรา และรันคำสั่งให้ | 1 2 3 | `antigravity.google/download` | เข้าสู่ระบบด้วย Gmail ส่วนตัว เห็นช่องพิมพ์คำสั่ง |
+| ![Node.js](/images/logos/nodedotjs.svg)**Node.js** รุ่น LTS | รันเว็บในเครื่อง และ build เว็บโจทย์ 1 | 1 2 3 | `nodejs.org` | `node -v` ได้ v22.13 ขึ้นไป |
+| ![Git](/images/logos/git.svg)**Git** | clone โปรเจกต์ และส่งโค้ดขึ้น GitHub | 1 2 3 | `git-scm.com` | `git --version` ได้เลขรุ่น |
+| ![Obsidian](/images/logos/obsidian.svg)**Obsidian** | เขียนและอ่านโน้ตความรู้ของงาน | 3 | `obsidian.md` | เปิดโฟลเดอร์เป็น vault ได้ |
+| ![Chrome](/images/logos/googlechrome.svg)**Google Chrome** | เปิดเว็บ และดูขนาดมือถือด้วย F12 | 1 2 3 | `google.com/chrome` | เปิด `localhost:3000` ได้ |
+| ![GitHub](/images/logos/github.svg)บัญชี **GitHub** | ที่เก็บโค้ดออนไลน์ | ส่งงาน | `github.com` | เข้าสู่ระบบได้ |
+| ![Vercel](/images/logos/vercel.svg)บัญชี **Vercel** | เผยแพร่เว็บให้ได้ลิงก์ | ส่งงาน | `vercel.com` | เข้าด้วยบัญชี GitHub ได้ |
+| ![Docker](/images/logos/docker.svg)**Docker Desktop** | รันเว็บใน container | ท้ายวัน | `docker.com` | `docker run hello-world` |
 
 ## 2. ดาวน์โหลดจากเว็บไซต์ทางการเท่านั้น
 

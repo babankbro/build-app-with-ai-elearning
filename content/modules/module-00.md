@@ -40,6 +40,8 @@ flowchart LR
   D --> E["Vercel<br>เผยแพร่เองเมื่อ push"]
 ```
 
+<div class="logo-strip"><span><img src="/images/logos/obsidian.svg" alt="Obsidian">Obsidian</span><span><img src="/images/logos/markdown.svg" alt="Markdown">Markdown</span><span><img src="/images/logos/nextdotjs.svg" alt="Next.js">Next.js</span><span><img src="/images/logos/github.svg" alt="GitHub">GitHub</span><span><img src="/images/logos/vercel.svg" alt="Vercel">Vercel</span></div>
+
 รูปแบบนี้มาจากเว็บรายวิชาที่ใช้สอนจริง ซึ่งเป็นต้นแบบของ template ในโจทย์ 1 และของเว็บ e-learning ที่ท่านกำลังอ่านอยู่
 
 ![เว็บรายวิชา EN-001-020 ต้นแบบของ template ในโจทย์ 1](/images/ref/ref-course-020.jpg)

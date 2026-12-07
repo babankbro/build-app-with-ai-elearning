@@ -7,6 +7,8 @@
 
 ## 1. ทำไมเขียนความรู้ก่อน
 
+<div class="logo-strip"><span><img src="/images/logos/obsidian.svg" alt="Obsidian">Obsidian</span><span><img src="/images/logos/markdown.svg" alt="Markdown">Markdown</span><span><img src="/images/logos/antigravity.svg" alt="Antigravity">Antigravity</span></div>
+
 ```mermaid
 flowchart LR
   A["raw<br>ข้อความดิบจากไลน์ อีเมล"] --> B["notes 01–04<br>โจทย์ ข้อมูล กติกา หน้าจอ"]
@@ -17,7 +19,7 @@ flowchart LR
 ```
 
 - งานจริงมีกติกามากกว่าที่พิมพ์ในคำสั่งเดียวได้ โน้ตทำให้ AI อ่านกติกาเดิมทุกครั้ง
-- โน้ตใน Obsidian เป็นไฟล์ `.md` ธรรมดา Antigravity อ่านและเขียนได้โดยตรง ผู้เรียนเปิดอ่านและแก้ได้ในอีกหน้าต่าง
+- โน้ตใน ![Obsidian](/images/logos/obsidian.svg)Obsidian เป็นไฟล์ `.md` ธรรมดา ![Antigravity](/images/logos/antigravity.svg)Antigravity อ่านและเขียนได้โดยตรง ผู้เรียนเปิดอ่านและแก้ได้ในอีกหน้าต่าง
 - เมื่อเว็บผิด เราแก้ที่โน้ตแล้วสั่งสร้างใหม่ ความรู้ไม่หายไปกับบทสนทนา
 
 | โฟลเดอร์ใน `my-web-vault` | เก็บอะไร | ใครเขียน |
