@@ -188,7 +188,7 @@ article details[open] > summary {
 
 /* กล่องคำสั่ง (```prompt) — ตัวอักษรอ่านง่าย ตัดบรรทัดอัตโนมัติ */
 .prompt-block .code-block-header {
-  background: #b45309;
+  background: #1b2f5b;
   color: #fff;
 }
 .prompt-block .code-block-header .code-lang,
@@ -196,8 +196,9 @@ article details[open] > summary {
   color: #fff;
 }
 .prompt-block pre.code-block {
-  background: #fffbeb;
-  color: #1f2937;
+  background: #eef6fd;
+  color: #152849;
+  border-left: 4px solid #8e1518;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-family: var(--font-prompt), sans-serif;
@@ -205,11 +206,52 @@ article details[open] > summary {
   line-height: 1.75;
 }
 .dark .prompt-block pre.code-block {
-  background: #1c1917;
-  color: #f5f5f4;
+  background: #0f1d3a;
+  color: #e6eefb;
 }
 .prompt-block pre.code-block code {
   font-family: inherit;
   color: inherit;
   white-space: pre-wrap;
+}
+
+/* ---------- ชุดสีตามตราศูนย์ CEAi ---------- */
+.ceai-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(42, 128, 218, 0.28) 0%, rgba(42, 128, 218, 0) 55%),
+    linear-gradient(135deg, #ffffff 0%, #eef5fd 55%, #dcebfb 100%);
+}
+.ceai-hero::after {
+  /* เส้นโค้งมุมขวาบน แบบเดียวกับพื้นหลังของตรา */
+  content: "";
+  position: absolute;
+  top: -55%;
+  right: -12%;
+  width: 60%;
+  height: 120%;
+  border: 1.5px solid rgba(26, 115, 200, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ceai-hero > * {
+  position: relative;
+  z-index: 1;
+}
+.dark .ceai-hero {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(42, 128, 218, 0.3) 0%, rgba(42, 128, 218, 0) 55%),
+    linear-gradient(135deg, #0f1d3a 0%, #13264b 100%);
+}
+.ceai-divider {
+  height: 4px;
+  width: min(420px, 70%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1a73c8 0%, #1a73c8 45%, #8e1518 100%);
+}
+.ceai-header {
+  box-shadow: inset 0 -2px 0 0 transparent;
+  border-image: linear-gradient(90deg, #1a73c8 0%, #1a73c8 55%, #8e1518 100%) 1;
+  border-bottom-width: 2px;
 }

@@ -32,7 +32,7 @@ export const modules: ModuleData[] = [
     labTitle: "เลือกวิธีเริ่มให้งานของตนเอง",
     prompts: 0,
     icon: "Compass",
-    color: "slate",
+    color: "indigo",
   },
   {
     id: "01",
@@ -62,7 +62,7 @@ export const modules: ModuleData[] = [
     labTitle: "เขียนคำสั่ง 4 ส่วนสำหรับงานของตนเอง",
     prompts: 0,
     icon: "MessageSquareText",
-    color: "indigo",
+    color: "rose",
   },
   {
     id: "03",
@@ -77,7 +77,7 @@ export const modules: ModuleData[] = [
     labTitle: "เว็บคู่มือบริการของหน่วยงาน (6 คำสั่ง)",
     prompts: 6,
     icon: "GitBranch",
-    color: "green",
+    color: "blue",
   },
   {
     id: "04",
@@ -92,7 +92,7 @@ export const modules: ModuleData[] = [
     labTitle: "ตารางห้องประชุม คำสั่งที่ 1–5",
     prompts: 5,
     icon: "CalendarClock",
-    color: "teal",
+    color: "indigo",
   },
   {
     id: "05",
@@ -107,7 +107,7 @@ export const modules: ModuleData[] = [
     labTitle: "ตารางห้องประชุม คำสั่งที่ 6–10",
     prompts: 5,
     icon: "Palette",
-    color: "purple",
+    color: "rose",
   },
   {
     id: "06",
@@ -122,7 +122,7 @@ export const modules: ModuleData[] = [
     labTitle: "เว็บของตนเองจากคลังความรู้ (6 คำสั่ง)",
     prompts: 6,
     icon: "NotebookPen",
-    color: "orange",
+    color: "blue",
   },
   {
     id: "07",

@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="font-prompt bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-200 antialiased">
+      <body className="font-prompt bg-[#f6f9fe] dark:bg-gray-950 text-gray-800 dark:text-gray-200 antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>

@@ -24,7 +24,7 @@ export default async function PromptsPage() {
       </nav>
 
       <div className="mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-xs font-medium mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-medium mb-3">
           <TerminalSquare className="w-3.5 h-3.5" /> {totalPrompts} คำสั่งที่รันจริง
         </div>
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-1">รวมคำสั่งทั้งหมด</h1>

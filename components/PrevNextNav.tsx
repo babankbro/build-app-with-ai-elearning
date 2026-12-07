@@ -9,7 +9,7 @@ export default function PrevNextNav({ id, kind }: { id: string; kind: "module" |
   const next = index < modules.length - 1 ? modules[index + 1] : null;
   const label = (m: (typeof modules)[number]) =>
     kind === "module" ? `${m.id}. ${m.titleTh}` : `Lab ${m.id}: ${m.labTitle}`;
-  const hover = kind === "module" ? "hover:border-blue-300 dark:hover:border-blue-700" : "hover:border-green-300 dark:hover:border-green-700";
+  const hover = kind === "module" ? "hover:border-blue-300 dark:hover:border-blue-700" : "hover:border-indigo-300 dark:hover:border-indigo-700";
 
   return (
     <div className="flex flex-col sm:flex-row items-stretch gap-4">

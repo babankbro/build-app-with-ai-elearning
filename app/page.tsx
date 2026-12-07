@@ -18,8 +18,8 @@ import ModuleIcon from "@/components/ModuleIcon";
 
 const stats = [
   { icon: BookOpen, label: `${modules.length} บทเรียน`, sub: "Modules", color: "text-blue-600 dark:text-blue-400" },
-  { icon: FileEdit, label: `${modules.length} ใบงาน`, sub: "Labs ทำตามได้ทีละขั้น", color: "text-green-600 dark:text-green-400" },
-  { icon: TerminalSquare, label: `${totalPrompts} คำสั่ง`, sub: "Prompts ที่รันจริง", color: "text-amber-600 dark:text-amber-400" },
+  { icon: FileEdit, label: `${modules.length} ใบงาน`, sub: "Labs ทำตามได้ทีละขั้น", color: "text-indigo-700 dark:text-indigo-300" },
+  { icon: TerminalSquare, label: `${totalPrompts} คำสั่ง`, sub: "Prompts ที่รันจริง", color: "text-purple-700 dark:text-purple-300" },
   { icon: PenSquare, label: `${modules.length} แบบทดสอบ`, sub: "Quizzes", color: "text-purple-600 dark:text-purple-400" },
 ];
 
@@ -40,13 +40,13 @@ export default function HomePage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       {/* Hero */}
-      <div className="mb-12">
+      <div className="ceai-hero mb-12 rounded-3xl border border-blue-100 dark:border-gray-800 px-6 py-8 sm:px-10 sm:py-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 text-xs font-medium mb-4">
           <GraduationCap className="w-3.5 h-3.5" />
           สื่อการเรียนรู้ออนไลน์ · อบรม {course.date}
         </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">{course.titleEn}</h1>
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">{course.titleTh}</h2>
+        <h1 className="text-3xl md:text-4xl font-bold text-blue-700 dark:text-blue-300 mb-2">{course.titleEn}</h1>
+        <h2 className="text-2xl md:text-3xl font-bold text-indigo-900 dark:text-white mb-4">{course.titleTh}</h2>
         <p className="text-gray-500 dark:text-gray-400 mb-1">จัดทำโดย</p>
         <p className="text-xl font-semibold text-gray-900 dark:text-white mb-1">{course.instructor}</p>
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
@@ -57,6 +57,7 @@ export default function HomePage() {
           สร้างจากไฟล์ข้อมูลตั้งแต่ศูนย์ และเขียนความรู้ของงานก่อนให้ AI สร้างเว็บ ทุกคำสั่งในบทเรียนผ่านการรันจริงใน Antigravity
           พร้อมคำตอบจริงของ AI ภาพหน้าจอของเว็บที่ได้ และตัวเลขที่ใช้ตรวจงาน
         </p>
+        <div className="ceai-divider mt-6" aria-hidden="true" />
       </div>
 
       {/* Quick stats */}
@@ -75,9 +76,9 @@ export default function HomePage() {
       {/* All prompts */}
       <Link
         href="/prompts"
-        className="flex items-center gap-4 p-5 mb-12 rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 hover:shadow-md transition-all"
+        className="flex items-center gap-4 p-5 mb-12 rounded-2xl border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-900/20 hover:shadow-md transition-all"
       >
-        <div className="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center flex-shrink-0">
+        <div className="w-12 h-12 rounded-xl bg-purple-700 text-white flex items-center justify-center flex-shrink-0">
           <TerminalSquare className="w-6 h-6" />
         </div>
         <div className="flex-1">
@@ -86,16 +87,16 @@ export default function HomePage() {
             คำสั่งของทั้ง 3 โจทย์ในหน้าเดียว มีปุ่มคัดลอก และแบบคำสั่งสำหรับนำไปใช้กับงานของท่าน
           </p>
         </div>
-        <ArrowRight className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+        <ArrowRight className="w-5 h-5 text-purple-700 dark:text-purple-300" />
       </Link>
 
       <a
         href="/api/content/downloads/manual-day1.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-4 p-5 -mt-8 mb-12 rounded-2xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-900/20 hover:shadow-md transition-all"
+        className="flex items-center gap-4 p-5 -mt-8 mb-12 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 hover:shadow-md transition-all"
       >
-        <div className="w-12 h-12 rounded-xl bg-sky-600 text-white flex items-center justify-center flex-shrink-0">
+        <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0">
           <FileDown className="w-6 h-6" />
         </div>
         <div className="flex-1">
@@ -104,7 +105,7 @@ export default function HomePage() {
             เนื้อหาเดียวกับเว็บนี้ในรูปแบบพิมพ์ได้ สำหรับใช้ในห้องอบรม
           </p>
         </div>
-        <ArrowRight className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+        <ArrowRight className="w-5 h-5 text-blue-600 dark:text-blue-400" />
       </a>
 
       {/* Module List */}
@@ -147,7 +148,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap gap-2 mt-3">
                   <Link
                     href={`/lab/${mod.id}`}
-                    className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded-md bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 hover:bg-green-100 dark:hover:bg-green-900/50 transition-colors"
+                    className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded-md bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors"
                   >
                     <FileEdit className="w-3 h-3" /> ใบงาน
                   </Link>
@@ -187,7 +188,7 @@ export default function HomePage() {
       </div>
 
       {/* References */}
-      <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-violet-600 to-blue-600 text-white">
+      <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-blue-700 via-indigo-900 to-purple-700 text-white">
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
             <Library className="w-6 h-6" />

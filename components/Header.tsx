@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, Moon, Sun, Rocket, Search, X, TerminalSquare } from "lucide-react";
+import { Menu, Moon, Sun, Search, X, TerminalSquare } from "lucide-react";
 import { modules, type ModuleData } from "@/lib/modules-data";
 import { course } from "@/lib/course";
 
@@ -90,7 +90,7 @@ export default function Header({ onMenuToggle }: HeaderProps) {
   );
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 h-14 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800 print:hidden">
+    <header className="fixed top-0 left-0 right-0 z-50 h-14 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800 print:hidden ceai-header">
       <div className="flex items-center justify-between h-full px-4">
         <div className="flex items-center gap-3">
           <button
@@ -102,9 +102,8 @@ export default function Header({ onMenuToggle }: HeaderProps) {
           </button>
 
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-gradient-to-br from-violet-600 to-blue-600 rounded-lg flex items-center justify-center shadow-sm">
-              <Rocket className="w-4 h-4 text-white" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/ceai.png" alt="CEAi" className="h-9 w-auto rounded-md bg-white" />
             <div className="hidden sm:block leading-tight">
               <span className="block text-sm font-semibold text-gray-900 dark:text-white">
                 {course.titleEn}
@@ -148,7 +147,7 @@ export default function Header({ onMenuToggle }: HeaderProps) {
 
           <Link
             href="/prompts"
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-900/30 hover:bg-orange-100 dark:hover:bg-orange-900/50 transition-colors"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg text-white bg-purple-700 hover:bg-purple-800 dark:bg-purple-600 dark:hover:bg-purple-500 transition-colors"
           >
             <TerminalSquare className="w-4 h-4" />
             <span>รวมคำสั่ง</span>

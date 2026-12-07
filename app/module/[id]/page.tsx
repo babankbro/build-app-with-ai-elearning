@@ -65,7 +65,7 @@ export default async function ModulePage({ params }: PageProps) {
           <Target className="w-3.5 h-3.5" /> {mod.lo}
         </span>
         {mod.prompts > 0 && (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
             <TerminalSquare className="w-3.5 h-3.5" /> {mod.prompts} คำสั่งที่รันจริง
           </span>
         )}
@@ -84,7 +84,7 @@ export default async function ModulePage({ params }: PageProps) {
       <div className="flex flex-wrap gap-2 mb-8 sm:ml-14">
         <Link
           href={`/lab/${mod.id}`}
-          className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800 hover:bg-green-100 dark:hover:bg-green-900/50 transition-colors"
+          className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors"
         >
           <FileEdit className="w-4 h-4" /> ใบงาน (Lab)
         </Link>
