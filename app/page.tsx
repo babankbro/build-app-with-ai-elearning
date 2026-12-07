@@ -11,6 +11,7 @@ import {
   TerminalSquare,
   FileDown,
   Clock,
+  Presentation,
 } from "lucide-react";
 import { modules, colorMap, totalPrompts } from "@/lib/modules-data";
 import { course } from "@/lib/course";
@@ -72,6 +73,23 @@ export default function HomePage() {
           </div>
         ))}
       </div>
+
+      {/* Slides */}
+      <Link
+        href="/slides"
+        className="flex items-center gap-4 p-5 mb-4 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-gray-900 hover:shadow-md transition-all"
+      >
+        <div className="w-12 h-12 rounded-xl bg-indigo-900 text-white flex items-center justify-center flex-shrink-0">
+          <Presentation className="w-6 h-6" />
+        </div>
+        <div className="flex-1">
+          <p className="font-bold text-gray-900 dark:text-white">สไลด์ประกอบการสอน 27 แผ่น</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            สไลด์แอนิเมชันตามลำดับการสอน กดถัดไปเพื่อเผยทีละขั้น มีโหมดเต็มจอ เล่นอัตโนมัติ และเลือกหน้าได้
+          </p>
+        </div>
+        <ArrowRight className="w-5 h-5 text-indigo-700 dark:text-indigo-300" />
+      </Link>
 
       {/* All prompts */}
       <Link

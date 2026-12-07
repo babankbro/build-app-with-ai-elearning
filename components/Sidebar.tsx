@@ -101,6 +101,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       >
         <nav className="p-3 pb-20">
           <SidebarLink href="/" label="ภาพรวมหลักสูตร" isActive={pathname === "/"} onClick={onClose} />
+          <SidebarLink href="/slides" label="สไลด์ประกอบการสอน" isActive={pathname === "/slides"} onClick={onClose} />
           <SidebarLink href="/prompts" label="รวมคำสั่งทั้งหมด" isActive={pathname === "/prompts"} onClick={onClose} />
 
           <div className="h-px bg-gray-200 dark:bg-gray-800 my-2" />

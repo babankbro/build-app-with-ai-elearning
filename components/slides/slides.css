@@ -1,0 +1,428 @@
+/* สไลด์แอนิเมชัน: เวที 16:9 ขนาด 1600×900 ย่อขยายให้พอดีพื้นที่ */
+.sl-wrap {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 3.5rem);
+  background: #0b1730;
+}
+.sl-wrap.sl-full,
+.sl-wrap:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: 100vh;
+}
+.sl-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.sl-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  font-family: var(--font-prompt), sans-serif;
+  color: #152849;
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(42, 128, 218, 0.22) 0%, rgba(42, 128, 218, 0) 55%),
+    linear-gradient(135deg, #ffffff 0%, #f1f6fd 55%, #deecfb 100%);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.sl-stage::before {
+  content: "";
+  position: absolute;
+  top: -360px;
+  right: -260px;
+  width: 900px;
+  height: 900px;
+  border: 2px solid rgba(26, 115, 200, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* แถบหัว */
+.sl-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 32px;
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 4px solid;
+  border-image: linear-gradient(90deg, #1a73c8 0%, #1a73c8 55%, #8e1518 100%) 1;
+}
+.sl-section {
+  background: #1b2f5b;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 4px 18px;
+  white-space: nowrap;
+}
+.sl-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #152849;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.sl-num {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  background: #8e1518;
+  border-radius: 8px;
+  padding: 3px 14px;
+}
+
+/* ฉาก */
+.sl-main {
+  position: absolute;
+  left: 32px;
+  top: 96px;
+  width: 1136px;
+  height: 716px;
+}
+.sl-side {
+  position: absolute;
+  right: 28px;
+  top: 96px;
+  width: 372px;
+  height: 716px;
+  background: #fff;
+  border: 1.5px solid #d5e0ee;
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 22px rgba(21, 40, 73, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sl-side-h {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a73c8;
+  border-bottom: 2px solid #e6f1fc;
+  padding-bottom: 6px;
+}
+.sl-term {
+  border-left: 5px solid #1a73c8;
+  background: #f4f8fd;
+  border-radius: 0 12px 12px 0;
+  padding: 8px 12px;
+  animation: sl-in 0.5s both;
+}
+.sl-term:nth-child(3) { animation-delay: 0.12s; }
+.sl-term:nth-child(4) { animation-delay: 0.24s; }
+.sl-term:nth-child(5) { animation-delay: 0.36s; }
+.sl-term:nth-child(odd) { border-left-color: #8e1518; }
+.sl-term b {
+  display: block;
+  font-size: 21px;
+  color: #152849;
+}
+.sl-term span {
+  display: block;
+  font-size: 17.5px;
+  line-height: 1.45;
+  color: #5b6b86;
+}
+.sl-steps {
+  margin-top: auto;
+  display: flex;
+  gap: 6px;
+}
+.sl-steps span {
+  flex: 1;
+  height: 7px;
+  border-radius: 7px;
+  background: #dbe5f2;
+  transition: background 0.3s;
+}
+.sl-steps span.on { background: #1a73c8; }
+
+/* ประเด็นที่พูด */
+.sl-talk {
+  position: absolute;
+  left: 32px;
+  right: 28px;
+  bottom: 22px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #1b2f5b;
+  color: #fff;
+  border-radius: 16px;
+  padding: 0 22px;
+}
+.sl-talk-l {
+  font-size: 18px;
+  font-weight: 700;
+  background: #8e1518;
+  border-radius: 999px;
+  padding: 2px 14px;
+}
+.sl-talk-t {
+  font-size: 23px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: sl-in 0.45s both;
+}
+.sl-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: #dbe5f2;
+}
+.sl-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #1a73c8, #8e1518);
+  transition: width 0.4s;
+}
+
+/* การเผยทีละขั้น */
+.sl-r {
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+.sl-from-up { transform: translateY(28px); }
+.sl-from-left { transform: translateX(-40px); }
+.sl-from-right { transform: translateX(40px); }
+.sl-from-scale { transform: scale(0.86); }
+.sl-r.on {
+  opacity: 1;
+  transform: none;
+}
+@keyframes sl-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.sl-caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 2px;
+  background: #8e1518;
+  vertical-align: -0.12em;
+  animation: sl-blink 0.8s steps(1) infinite;
+}
+@keyframes sl-blink { 50% { opacity: 0; } }
+
+/* ลูกศรและจุดวิ่ง */
+.sl-arrow {
+  position: absolute;
+  top: 78px;
+  height: 4px;
+  background: #c3d3e8;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.sl-arrow.on { opacity: 1; }
+.sl-arrow::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -6px;
+  border: 8px solid transparent;
+  border-left-color: #1a73c8;
+}
+.sl-dot {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 14px;
+  background: #8e1518;
+}
+.sl-arrow.on .sl-dot { animation: sl-run 1.4s linear infinite; }
+@keyframes sl-run {
+  from { left: -6px; opacity: 0; }
+  20% { opacity: 1; }
+  to { left: calc(100% - 8px); opacity: 0; }
+}
+
+/* ติ๊กรายการตรวจ */
+.sl-tick {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 2.5px solid #b9c7da;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.35s, border-color 0.35s, transform 0.35s;
+}
+.sl-tick svg { opacity: 0; transition: opacity 0.3s 0.1s; }
+.sl-tick.on {
+  background: #17844a;
+  border-color: #17844a;
+  transform: scale(1.08);
+}
+.sl-tick.on svg { opacity: 1; }
+
+/* จังหวะเต้นของกล่องที่ชน */
+@keyframes sl-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(180, 35, 24, 0.55); }
+  50% { box-shadow: 0 0 0 9px rgba(180, 35, 24, 0); }
+}
+.sl-pulse { animation: sl-pulse 1.3s ease-out infinite; }
+@keyframes sl-shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+.sl-skel {
+  background: linear-gradient(90deg, #e3e9f2 25%, #f1f4f9 50%, #e3e9f2 75%);
+  background-size: 800px 100%;
+  animation: sl-shimmer 1.4s linear infinite;
+}
+@keyframes sl-dash { to { stroke-dashoffset: 0; } }
+.sl-draw {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+}
+.sl-draw.on { animation: sl-dash 1.1s ease forwards; }
+
+/* แถบควบคุม */
+.sl-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #0f1d3a;
+  border-top: 1px solid #1d3157;
+  font-family: var(--font-prompt), sans-serif;
+}
+.sl-bar button,
+.sl-bar select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e6eefb;
+  background: #1d3157;
+  border: 1px solid #2c4675;
+  border-radius: 9px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.sl-bar select {
+  background: #fff;
+  max-width: 300px;
+}
+.sl-bar button:hover:not(:disabled) { background: #284270; }
+.sl-bar button:disabled { opacity: 0.4; cursor: default; }
+.sl-bar button.primary {
+  background: #1a73c8;
+  border-color: #1a73c8;
+  color: #fff;
+  font-weight: 600;
+}
+.sl-bar button.primary:hover:not(:disabled) { background: #155da3; }
+.sl-bar button[aria-pressed="true"] { background: #8e1518; border-color: #8e1518; }
+.sl-bar-info {
+  margin-left: auto;
+  font-size: 13px;
+  color: #9fb2d1;
+}
+
+/* หน้าต่างเลือกหน้า */
+.sl-picker {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 23, 48, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 5;
+}
+.sl-picker-in {
+  width: min(980px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 20px 20px;
+  font-family: var(--font-prompt), sans-serif;
+}
+.sl-picker-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #152849;
+}
+.sl-picker-h button {
+  font-size: 24px;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: #5b6b86;
+}
+.sl-picker-h button:hover { background: #eef2f8; }
+.sl-picker-sec {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a73c8;
+  margin: 12px 0 6px;
+}
+.sl-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+.sl-picker-grid button {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  border: 1.5px solid #d5e0ee;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  color: #152849;
+  background: #f8fbff;
+}
+.sl-picker-grid button:hover { border-color: #1a73c8; }
+.sl-picker-grid button.cur {
+  border-color: #8e1518;
+  background: #fbe7e7;
+}
+.sl-picker-grid b {
+  flex-shrink: 0;
+  min-width: 26px;
+  height: 22px;
+  border-radius: 6px;
+  background: #1b2f5b;
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-r, .sl-term, .sl-talk-t { transition: none; animation: none; }
+  .sl-dot, .sl-pulse, .sl-skel { animation: none; }
+}
