@@ -69,6 +69,17 @@ clone โปรเจกต์จาก https://github.com/babankbro/service-gui
 - ให้ AI **อ่าน README.md และ AGENTS.md** ก่อน AI จะทำตามรูปแบบของโปรเจกต์ในคำสั่งถัดไป
 - **ยังไม่ต้องแก้ไฟล์ใด** เพื่อให้เราเข้าใจโครงเดียวกับที่ AI เข้าใจก่อน
 
+**สิ่งที่จะเห็นในแอประหว่างคำสั่งนี้** (จากการรันในแอปจริง 8 ธ.ค. 2569)
+
+- บรรทัด `Ran clone … · Exited with code 1` แล้วตามด้วยกล่อง **Allow clone service-guide-template repository?** เพราะแอปลองรันในกล่องทรายก่อน แต่ `git clone` ต้องออกอินเทอร์เน็ต อ่านคำสั่งในกล่องแล้วเลือก **Yes, allow this time** และกด Submit
+- ข้อความแดง `npm.ps1 cannot be loaded because running scripts is disabled` เป็นนโยบายของ PowerShell บน Windows AI จะเปลี่ยนไปใช้ `npm.cmd` เอง ไม่ต้องทำอะไร
+- ระหว่าง `npm install` แอปขึ้น **1 task running** แล้วทำต่อเองเมื่อติดตั้งเสร็จ (ราว 40 วินาที)
+
+![บรรทัด Exited with code 1 ตามด้วยกล่อง Allow clone service-guide-template repository? เลือกข้อ 1 แล้วกด Submit](/images/agy/clone-permission.png)
+
+![npm install ครั้งแรกขึ้นข้อความ npm.ps1 cannot be loaded แล้ว AI เปลี่ยนไปใช้ npm.cmd เอง](/images/agy/npm-ps1.png)
+
+
 เปิดเว็บในเครื่อง
 
 ```powershell
@@ -116,6 +127,12 @@ npm.cmd run dev
 2. **หน้าติดต่อหน่วยงาน** (`http://localhost:3000/contact/`) — ตรวจข้อมูลครบทุกช่องที่แก้ไข ได้แก่ ชื่อหน่วยงาน สังกัด โทรศัพท์ อีเมล (`academic@example.ac.th`) และสถานที่ (`ชั้น 1 อาคารเรียนรวม`) พร้อมเวลาทำการเดิม
 
 </details>
+
+
+> [!TIP]
+> AI รัน `npm run build` ตามที่ AGENTS.md กำหนด และทุกครั้งที่ build แอปจะขึ้นกล่อง **Allow build Next.js static site?** เพราะ template โหลดฟอนต์จากอินเทอร์เน็ต เลือก **Yes, allow this time** หรือเลือกข้อ 2 **always allow … in this conversation** เพื่อไม่ต้องกดซ้ำในคำสั่งถัดไป
+
+![build ในกล่องทรายไม่ผ่าน (Exited with code 1) แอปจึงขึ้นกล่อง Allow build Next.js static site?](/images/agy/build-permission.png)
 
 
 ## 5. คำสั่งที่ 3 · เพิ่มบริการจากข้อมูลดิบ
@@ -280,6 +297,11 @@ keywords: ขอใช้รถ, รถยนต์ส่วนกลาง, ร
 
 เนื้อหา (คำสั่งที่ 2–4) กับหน้าตา (คำสั่งที่ 5) แยกคำสั่งกัน เมื่อพังจะรู้ว่าพังจากส่วนใด
 
+**ดูว่า AI แก้อะไร** กดชื่อไฟล์ใต้การ์ด files changed แอปจะเปิดแผง **Review** ด้านขวา ถ้าขึ้นสีแดงทั้งไฟล์และตัวเลขสูงเกินจริง (ในการรันจริงการ์ดขึ้น +196 −158 แต่แก้จริงเพียง +37 −1) เป็นเพราะไฟล์ที่ clone บน Windows ขึ้นบรรทัดแบบ CRLF แต่ AI เขียนกลับแบบ LF ให้กดเมนู ⋮ ของแผง › **Hide Whitespace Changes** จะเหลือเฉพาะบรรทัดที่เปลี่ยนจริง
+
+![แผง Review หลังเปิด Hide Whitespace Changes: สีเขียวคือบรรทัดที่ AI เพิ่มจริง (แถบ บริการที่ใช้บ่อย)](/images/agy/review-whitespace.png)
+
+
 ## 8. คำสั่งที่ 6 · commit และเตรียมส่งขึ้นออนไลน์
 
 ```prompt
@@ -329,6 +351,9 @@ git push -u origin main
 *(ตรวจจาก `git remote -v` ว่า `origin` ชี้ไปที่ GitHub repo ใหม่ของคุณแทนไฟล์ต้นแบบเดิมแล้ว จากนั้นจึง `push`)*
 
 </details>
+
+
+![ในแอป คำสั่ง git status, add และ commit รันในกล่องทราย (ไอคอนโล่) โดยไม่ขึ้นกล่องขออนุญาต และ AI ไม่ได้ push](/images/agy/sandbox-ran.png)
 
 
 ขั้นตอนส่งขึ้น GitHub และ Vercel อยู่ใน [บทที่ 07](/module/07)

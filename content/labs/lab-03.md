@@ -3,7 +3,7 @@
 | รายการ | รายละเอียด |
 |---|---|
 | เวลา | 40 นาที |
-| โฟลเดอร์ทำงาน | `Documents\workshop` (โฟลเดอร์ว่าง) |
+| โฟลเดอร์ทำงาน | `Documents\workshop` (โฟลเดอร์ว่าง · ถ้า Documents อยู่ใน OneDrive ใช้ `C:\workshop`) |
 | จำนวนคำสั่ง | 6 |
 | ผลงาน | เว็บคู่มือบริการที่มีบริการของตนเอง 1 เรื่อง และค้นเจอ |
 
@@ -94,6 +94,11 @@ npm.cmd run dev
 
 | อาการ | วิธีแก้ |
 |---|---|
+| ขึ้นกล่อง Allow clone …? | เป็นคำสั่งที่เราขอเอง อ่านแล้วกด Yes, allow this time และ Submit |
+| เห็น Exited with code 1 ก่อนกล่องขออนุญาต | ปกติ แอปลองรันในกล่องทรายก่อน ไม่ผ่านจึงขออนุญาต |
+| ขึ้น `npm.ps1 cannot be loaded` | AI เปลี่ยนไปใช้ `npm.cmd` เอง ถ้าพิมพ์เองให้ใช้ `npm.cmd` |
+| ขึ้นกล่อง Allow build Next.js static site? ทุกครั้ง | template โหลดฟอนต์จากอินเทอร์เน็ต กดอนุญาต หรือเลือก always allow … in this conversation |
+| แผง Review ขึ้นแดงทั้งไฟล์ | กด ⋮ › Hide Whitespace Changes |
 | `npm install` นานเกิน 3 นาที | ตรวจ Wi-Fi |
 | ขึ้น repository not found | ตรวจที่อยู่ repo ว่าพิมพ์ครบถึง `.git` |
 | `npm run check` แจ้งว่าขาดหัวข้อ | ให้ AI แก้ตามข้อความที่สคริปต์แจ้ง |

@@ -63,7 +63,10 @@ git config --global user.email "อีเมลที่ใช้สมัคร
 
 ## 4. ทดสอบ Antigravity
 
-สร้างโฟลเดอร์ว่าง เปิดเป็นโฟลเดอร์ทำงานใน Antigravity แล้วพิมพ์คำสั่งนี้
+สร้างโฟลเดอร์ว่าง แล้วเปิดเป็นโฟลเดอร์ทำงานใน Antigravity: กดชื่อโปรเจกต์ใต้ช่องพิมพ์ › **New Project** เลือกโฟลเดอร์ แล้วกด **Select Folder** จากนั้นพิมพ์คำสั่งนี้
+
+![กดชื่อโปรเจกต์ใต้ช่องพิมพ์ แล้วเลือก New Project (ภาพจากแอป Antigravity 8 ธ.ค. 2569)](/images/agy/new-project.png)
+
 
 ```prompt
 สร้างไฟล์ hello.txt มีข้อความ ok หนึ่งบรรทัด แล้วตอบสั้น ๆ ว่าทำอะไรไป
@@ -73,10 +76,16 @@ git config --global user.email "อีเมลที่ใช้สมัคร
 สร้างไฟล์ hello.txt พร้อมข้อความ ok หนึ่งบรรทัดเรียบร้อยแล้วครับ
 ```
 
+![คำตอบจริงในแอป: สร้าง hello.txt แล้วขึ้นการ์ด 1 file changed](/images/agy/hello-reply.png)
+
+
 เปิดโฟลเดอร์ใน File Explorer ต้องเห็นไฟล์ `hello.txt` ถ้าเห็น แปลว่า Antigravity สร้างไฟล์ในเครื่องได้
 
 > [!TIP]
-> เมื่อ Antigravity ขออนุญาตรันคำสั่ง ให้อ่านคำสั่งก่อนกดทุกครั้ง คำสั่งที่จะเจอบ่อยในบทเรียนคือ `git clone`, `npm install`, `npm run check` และ `npm run build`
+> Antigravity รันคำสั่งส่วนใหญ่ในกล่องทราย (sandbox) เองโดยไม่ถาม เช่น `npm install`, `npm run check` และคำสั่ง git ในเครื่อง กดลูกศรที่บรรทัด Ran … เพื่ออ่านคำสั่งได้ กล่องขออนุญาต **Allow …?** จะขึ้นเมื่อคำสั่งต้องออกอินเทอร์เน็ต เช่น `git clone` และ `npm run build` ของโจทย์ 1 ให้อ่านคำสั่งในกล่องก่อนกด **Yes, allow this time** ทุกครั้ง
+
+![ปุ่มสิทธิ์ใต้ช่องพิมพ์ มี 4 ระดับ ใช้ Default ตลอดการอบรม](/images/agy/permission-mode.png)
+
 
 ## 5. เตรียมโฟลเดอร์ทำงาน
 
@@ -89,6 +98,14 @@ git config --global user.email "อีเมลที่ใช้สมัคร
 > [!WARNING]
 > ตั้งชื่อโฟลเดอร์และไฟล์เป็นภาษาอังกฤษ ไม่มีช่องว่าง เครื่องมือบางตัวทำงานผิดเมื่อเส้นทางมีภาษาไทย (เนื้อหาในไฟล์เป็นภาษาไทยได้ตามปกติ)
 
+> [!WARNING]
+> ถ้า Documents ของเครื่องซิงก์กับ OneDrive (ไฟล์มีไอคอนเมฆ) ให้สร้างโฟลเดอร์ `workshop` ไว้นอก OneDrive เช่น `C:\workshop` เพราะ `npm install` ของโจทย์ 1 สร้างไฟล์ราว 18,000 ไฟล์ (425 MB) ซึ่ง OneDrive จะอัปโหลดทั้งหมด
+
+เปิดโฟลเดอร์ `my-web-vault` ใน Obsidian ด้วย **Open folder as vault** ปุ่ม Open แล้วกด Select Folder ถ้า Obsidian เปิด vault อื่นอยู่ ให้กดชื่อ vault มุมซ้ายล่าง › Manage vaults ก่อน
+
+![หน้าจัดการ vault ของ Obsidian: Open folder as vault กดปุ่ม Open](/images/agy/obs-open-vault.png)
+
+
 ## 6. ปัญหาที่พบบ่อย
 
 | อาการ | วิธีแก้ |
@@ -97,7 +114,12 @@ git config --global user.email "อีเมลที่ใช้สมัคร
 | ขึ้น running scripts is disabled | ใช้ `npm.cmd` และ `npx.cmd` แทน `npm` และ `npx` |
 | Antigravity เข้าด้วยบัญชีมหาวิทยาลัยไม่ได้ | ใช้ Gmail ส่วนตัว |
 | ไม่มีสิทธิ์ administrator | ใช้เครื่องสำรอง หรือจับคู่กับเพื่อน |
-| โควตา Antigravity แผนฟรีหมด | จับคู่กับเพื่อน หรือคัดลอกจากโฟลเดอร์เฉลย |
+| ขึ้น Running หรือ Thinking นานเกิน 3 นาที | กดปุ่มหยุดสีแดง แล้วส่งคำสั่งเดิมในบทสนทนาใหม่ |
+| โฟลเดอร์ `raw` ใน Obsidian ดูว่าง | Obsidian ไม่แสดงไฟล์ `.txt` และ `.csv` ไฟล์ยังอยู่ AI อ่านได้ตามปกติ |
+| โควตา Antigravity แผนฟรีหมด | ดูโควตาที่เมนูโมเดล › View Usage · จับคู่กับเพื่อน หรือคัดลอกจากโฟลเดอร์เฉลย |
+
+![เมนูโมเดล › View Usage แสดงโควตารายสัปดาห์และราย 5 ชั่วโมง (ในการรันจริง ทั้ง 3 โจทย์ใช้ราว 7% ของโควตารายสัปดาห์ของบัญชีที่ทดสอบ)](/images/agy/usage.png)
+
 
 ## สรุป
 

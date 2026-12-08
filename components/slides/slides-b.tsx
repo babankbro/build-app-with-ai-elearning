@@ -730,11 +730,12 @@ export const SLIDES_B: SlideDef[] = [
     id: "e3-vault",
     section: "โจทย์ 3",
     title: "คลังความรู้ใน Obsidian: โน้ตเชื่อมถึงกัน",
-    steps: 2,
+    steps: 3,
     talk: [
       "ทุกคำสั่งสร้างโน้ตหนึ่งฉบับใน vault ที่ทั้งคนและ AI อ่านได้",
       "โน้ตลิงก์ถึงกัน: โจทย์ ข้อมูล กติกา หน้าจอ แล้วจึงเป็นเว็บ และบันทึกผลตรวจรับ",
       "เมื่อความรู้อยู่ในโน้ตครบ คำสั่งสร้างเว็บจึงสั้นเพียงเท่านี้",
+      "ภาพจริงใน Obsidian: Graph view เห็นโน้ตเชื่อมกัน และแผนผัง mermaid ในโน้ต 04 แสดงผลทันที",
     ],
     terms: [
       ["vault", "โฟลเดอร์ที่เปิดพร้อมกันทั้งใน Obsidian และ Antigravity"],
@@ -743,6 +744,12 @@ export const SLIDES_B: SlideDef[] = [
     ],
     render: (s) => (
       <div style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
+        {s >= 3 ? (
+          <div style={{ display: "flex", gap: 26, height: 480, alignItems: "flex-start", justifyContent: "center", animation: "sl-in .5s both" }}>
+            <Shot src="/images/agy/obs-graph.png" width={600} caption="Graph view ใน Obsidian (Ctrl+G)" />
+            <Shot src="/images/agy/obs-mermaid.png" width={400} caption="แผนผัง mermaid ในโน้ต 04" />
+          </div>
+        ) : (
         <div style={{ position: "relative", width: 1100, height: 480 }}>
           <div style={{ position: "absolute", right: 0, top: 0, display: "flex", alignItems: "center", gap: 10, fontSize: 22, fontWeight: 700, color: C.ink }}>
             <Logo name="obsidian" size={44} /> Obsidian vault
@@ -760,6 +767,7 @@ export const SLIDES_B: SlideDef[] = [
             </div>
           ))}
         </div>
+        )}
         <R at={2} step={s}>
           <PromptBox on={s >= 2} speed={14} label="Prompt · คำสั่งที่ 5 (ตอนต้น)" text="อ่านโน้ตทุกไฟล์ในโฟลเดอร์ notes แล้วสร้างเว็บ static ในโฟลเดอร์ web ตามโน้ต 04 … เสร็จแล้วตรวจตามเกณฑ์ตรวจรับทีละข้อ และบันทึกผลลง notes/05-บันทึกการสร้าง.md" />
         </R>
@@ -775,10 +783,10 @@ export const SLIDES_B: SlideDef[] = [
       "หลังคำสั่งที่ 5 AI รายงานว่าผ่านเกณฑ์ตรวจรับครบ และตัวเลขถูกทุกตัว",
       "แต่เมื่อเปิดเว็บจริง มีกล่องสีเทาของสถานะกำลังโหลดค้างทับรายการทุน",
       "เราบอกเพียงอาการที่เห็น ไม่ต้องรู้สาเหตุ และกำหนดว่าห้ามเปลี่ยนวิธีคำนวณ",
-      "AI หาสาเหตุและแก้ได้ รายการทุนขึ้นครบ ทุนที่ใกล้ปิดรับอยู่บนสุด",
+      "AI แก้ได้ รายการทุนขึ้นครบ · ข้อบกพร่องแบบนี้ไม่เกิดทุกครั้ง จึงต้องเปิดดูด้วยตาทุกครั้ง",
     ],
     terms: [
-      ["ตรวจด้วยตา", "สิ่งที่ค้าง บัง หรือล้นจอ AI อาจไม่ได้รายงาน"],
+      ["ตรวจด้วยตา", "สิ่งที่ค้าง บัง ล้นจอ หรือตัวอักษรเรียงลง AI อาจไม่ได้รายงาน"],
       ["บอกอาการ", "เห็นอะไร อยากให้เป็นอย่างไร ห้ามเปลี่ยนอะไร"],
       ["บันทึกลงโน้ต", "สาเหตุและสิ่งที่แก้ ต่อท้ายโน้ต 05"],
     ],

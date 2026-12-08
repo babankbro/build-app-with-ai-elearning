@@ -28,7 +28,7 @@ git config --global user.email "อีเมลที่ใช้สมัคร
 ## ขั้นที่ 3 · ทดสอบ Antigravity
 
 1. สร้างโฟลเดอร์ `Documents\agy-test`
-2. เปิด Antigravity เลือกโฟลเดอร์นี้เป็นโฟลเดอร์ทำงาน
+2. เปิด Antigravity กดชื่อโปรเจกต์ใต้ช่องพิมพ์ › **New Project** แล้วเลือกโฟลเดอร์นี้
 3. พิมพ์คำสั่ง
 
 ```prompt
@@ -40,7 +40,7 @@ git config --global user.email "อีเมลที่ใช้สมัคร
 
 ## ขั้นที่ 4 · เตรียมโฟลเดอร์ 3 โจทย์
 
-1. สร้าง `Documents\workshop` (ว่าง)
+1. สร้าง `Documents\workshop` (ว่าง · ถ้า Documents อยู่ใน OneDrive ใช้ `C:\workshop` แทน)
 2. สร้าง `Documents\room-schedule` แล้วดาวน์โหลด [room-bookings.csv](/api/content/downloads/room-bookings.csv) ลงโฟลเดอร์นี้
 3. สร้าง `Documents\my-web-vault\raw` แล้วดาวน์โหลด [grants-raw.txt](/api/content/downloads/grants-raw.txt) ลงโฟลเดอร์ `raw`
 

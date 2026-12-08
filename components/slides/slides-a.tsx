@@ -26,7 +26,7 @@ function Terminal({ lines, on, width = 520 }: { lines: [string, string][]; on: b
 const LOOP = [
   { icon: "folder", t: "เปิดโฟลเดอร์", s: "เลือกโฟลเดอร์ของโจทย์" },
   { icon: "chat", t: "พิมพ์คำสั่ง", s: "หนึ่งคำสั่ง หนึ่งเรื่อง" },
-  { icon: "warn", t: "อ่านก่อนอนุญาต", s: "AI ขอรันคำสั่งใด" },
+  { icon: "warn", t: "อ่านก่อนอนุญาต", s: "ถ้าขึ้นกล่อง Allow" },
   { icon: "doc", t: "อ่านคำตอบ", s: "แก้ไฟล์ใดไปบ้าง" },
   { icon: "eye", t: "ตรวจเอง", s: "เปิดเว็บ เทียบตัวเลข" },
 ];
@@ -346,8 +346,8 @@ export const SLIDES_A: SlideDef[] = [
           <R at={2} step={s} from="right" style={{ flex: 1 }}>
             <div style={{ ...p, marginBottom: 8, fontWeight: 600, color: C.ink }}>ทดสอบ Antigravity</div>
             <PromptBox on={s >= 2} text="สร้างไฟล์ hello.txt มีข้อความ ok หนึ่งบรรทัด แล้วตอบสั้น ๆ ว่าทำอะไรไป" speed={22} />
-            <div className={`sl-r sl-from-up ${s >= 2 ? "on" : ""}`} style={{ transitionDelay: "2400ms", marginTop: 10, background: C.okSoft, color: C.ok, borderRadius: 12, padding: "8px 16px", fontSize: 21 }}>
-              คำตอบจริง: สร้างไฟล์ hello.txt พร้อมข้อความ ok หนึ่งบรรทัดเรียบร้อยแล้วครับ
+            <div className={`sl-r sl-from-up ${s >= 2 ? "on" : ""}`} style={{ transitionDelay: "2400ms", marginTop: 10 }}>
+              <Shot src="/images/agy/hello-reply.png" width={560} caption="คำตอบในแอป Antigravity สร้าง hello.txt แล้ว" />
             </div>
           </R>
         </div>
@@ -363,13 +363,13 @@ export const SLIDES_A: SlideDef[] = [
       "ทุกคำสั่งในวันนี้เดินตามวงรอบเดียวกัน 5 จังหวะ",
       "เริ่มจากเปิดโฟลเดอร์ของโจทย์ AI จะทำงานเฉพาะในโฟลเดอร์นี้",
       "พิมพ์คำสั่งทีละเรื่อง ถ้าพังจะรู้ว่าพังจากคำสั่งใด",
-      "เมื่อ AI ขอรันคำสั่ง อ่านก่อนกดอนุญาตทุกครั้ง",
+      "AI รันคำสั่งส่วนใหญ่ในกล่องทรายเอง ถ้าขึ้นกล่อง Allow อ่านคำสั่งก่อนกด Yes ทุกครั้ง",
       "อ่านคำตอบว่า AI สร้างหรือแก้ไฟล์ใด",
       "แล้วเปิดเว็บตรวจเองเสมอ จากนั้นจึงพิมพ์คำสั่งถัดไป",
     ],
     terms: [
       ["โฟลเดอร์ทำงาน", "โฟลเดอร์ที่เปิดไว้ในแอป AI อ่านและเขียนไฟล์ในนี้"],
-      ["การขออนุญาต", "แอปถามก่อนรันคำสั่งบนเครื่องของเรา"],
+      ["การขออนุญาต", "แอปถามก่อนรันคำสั่งนอกกล่องทราย เช่น คำสั่งที่ต้องออกอินเทอร์เน็ต"],
       ["จุดตรวจ", "ตัวเลขหรือผลที่ต้องได้หลังแต่ละคำสั่ง"],
     ],
     render: (s) => (
@@ -403,6 +403,9 @@ export const SLIDES_A: SlideDef[] = [
             );
           })}
         </div>
+        <R at={3} step={s} style={{ display: "flex", justifyContent: "center" }}>
+          <Shot src="/images/agy/pdf-clone-box.png" width={640} caption="กล่องขออนุญาตในแอป ขึ้นเมื่อคำสั่งต้องออกอินเทอร์เน็ต เช่น git clone" />
+        </R>
         <R at={5} step={s}>
           <div style={{ textAlign: "center", fontSize: 26, color: C.red, fontWeight: 600 }}>↺ แล้วกลับไปพิมพ์คำสั่งถัดไป ในบทสนทนาเดิม</div>
         </R>
@@ -468,12 +471,13 @@ export const SLIDES_A: SlideDef[] = [
     id: "e1-clone",
     section: "โจทย์ 1",
     title: "clone template แล้วให้ AI อธิบายโครง",
-    steps: 3,
+    steps: 4,
     talk: [
       "โจทย์ 1 เริ่มจากโปรเจกต์สำเร็จรูปที่อยู่บน GitHub",
       "คำสั่งแรก: ให้ clone ติดตั้ง แล้วอ่านไฟล์กติกา โดยยังไม่แก้อะไร",
       "clone คือคัดลอกโปรเจกต์ทั้งชุดพร้อมประวัติมาไว้ในเครื่องเรา",
       "AI สรุปกลับมาว่าเนื้อหาอยู่ที่ใด เราจึงเข้าใจโครงเดียวกับที่ AI เข้าใจ",
+      "ในแอปจริง ขั้น git clone ขึ้นกล่อง Allow อ่านคำสั่งแล้วกด Yes, allow this time",
     ],
     terms: [
       ["clone", "คัดลอกโปรเจกต์จาก GitHub มาไว้ในเครื่อง"],
@@ -487,6 +491,11 @@ export const SLIDES_A: SlideDef[] = [
           <R at={1} step={s}>
             <PromptBox on={s >= 1} speed={10} label="Prompt · คำสั่งที่ 1 (ตอนต้น)" text="clone โปรเจกต์จาก https://github.com/babankbro/service-guide-template.git ลงโฟลเดอร์ my-service-guide ในโฟลเดอร์นี้ แล้วรัน npm install ในโฟลเดอร์นั้น จากนั้นอ่าน README.md และ AGENTS.md แล้วสรุปให้ฉันเป็นภาษาไทย … ยังไม่ต้องแก้ไฟล์ใด" />
           </R>
+          {s >= 4 ? (
+            <div style={{ display: "flex", justifyContent: "center", animation: "sl-in .5s both" }}>
+              <Shot src="/images/agy/clone-permission.png" width={540} caption="กล่องขออนุญาต git clone ในแอป Antigravity 8 ธ.ค. 2569" />
+            </div>
+          ) : (
           <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
             <Card accent={C.navy} style={{ width: 330 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -517,6 +526,7 @@ export const SLIDES_A: SlideDef[] = [
               ))}
             </Card>
           </div>
+          )}
           <R at={3} step={s}>
             <div style={{ background: C.okSoft, borderRadius: 14, padding: "10px 18px", fontSize: 21, color: C.ink, lineHeight: 1.6 }}>
               <b style={{ color: C.ok }}>คำตอบจริงของ AI (ย่อ):</b> ติดตั้ง 152 แพ็กเกจสำเร็จ ยังไม่ได้แก้ไขไฟล์ใด · เนื้อหาอยู่ใน content/ · เพิ่มบริการใหม่ด้วยการสร้างไฟล์ Markdown ที่มีส่วนหัว 7 ช่องและ 3 หัวข้อ
