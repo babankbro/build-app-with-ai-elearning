@@ -102,7 +102,7 @@ export default function HomePage() {
         <div className="flex-1">
           <p className="font-bold text-gray-900 dark:text-white">รวมคำสั่งทั้ง {totalPrompts} ข้อ</p>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            คำสั่งของทั้ง 3 โจทย์ในหน้าเดียว มีปุ่มคัดลอก และแบบคำสั่งสำหรับนำไปใช้กับงานของท่าน
+            คำสั่งของทั้ง 3 โจทย์และบทเสริม GitHub/Vercel ในหน้าเดียว มีปุ่มคัดลอก และแบบคำสั่งสำหรับนำไปใช้กับงานของท่าน
           </p>
         </div>
         <ArrowRight className="w-5 h-5 text-purple-700 dark:text-purple-300" />
@@ -112,7 +112,7 @@ export default function HomePage() {
         href="/api/content/downloads/manual-day1.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-4 p-5 -mt-8 mb-12 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 hover:shadow-md transition-all"
+        className="flex items-center gap-4 p-5 -mt-8 mb-4 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 hover:shadow-md transition-all"
       >
         <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0">
           <FileDown className="w-6 h-6" />
@@ -124,6 +124,24 @@ export default function HomePage() {
           </p>
         </div>
         <ArrowRight className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+      </a>
+
+      <a
+        href="/api/content/downloads/guide-github-vercel.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-4 p-5 mb-12 rounded-2xl border border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-900/20 hover:shadow-md transition-all"
+      >
+        <div className="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center flex-shrink-0">
+          <FileDown className="w-6 h-6" />
+        </div>
+        <div className="flex-1">
+          <p className="font-bold text-gray-900 dark:text-white">คู่มือเสริม GitHub, Vercel และการรันเว็บ · PDF 11 หน้า</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            สร้าง repo · clone · รันด้วย npx serve · login gh และสร้าง token · ขึ้น Vercel · แก้แล้ว push ลำดับการกดพร้อมภาพหน้าจอจริง (เนื้อหาเดียวกับบทที่ 08)
+          </p>
+        </div>
+        <ArrowRight className="w-5 h-5 text-teal-600 dark:text-teal-400" />
       </a>
 
       {/* Module List */}

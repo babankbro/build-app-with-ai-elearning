@@ -20,7 +20,7 @@ const sourceCodePro = Source_Code_Pro({
 export const metadata: Metadata = {
   title: `${course.titleEn} — ${course.part}`,
   description:
-    "สื่อการเรียนรู้ออนไลน์ สร้างเว็บด้วยผู้ช่วย AI (Antigravity) 8 บทเรียน 3 โจทย์ พร้อมใบงาน คำสั่งที่รันจริง และแบบทดสอบ",
+    "สื่อการเรียนรู้ออนไลน์ สร้างเว็บด้วยผู้ช่วย AI (Antigravity) 9 บทเรียน 3 โจทย์และบทเสริม GitHub/Vercel พร้อมใบงาน คำสั่งที่รันจริง และแบบทดสอบ",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

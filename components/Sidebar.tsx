@@ -146,6 +146,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
           <SidebarSection title="ไฟล์และแหล่งข้อมูล" icon={<FileText className="w-4 h-4" />} defaultOpen>
             <SidebarLink href="/api/content/downloads/manual-day1.pdf" label="คู่มืออบรม PDF 30 หน้า" external onClick={onClose} />
+            <SidebarLink href="/api/content/downloads/guide-github-vercel.pdf" label="คู่มือเสริม GitHub/Vercel PDF 11 หน้า" external onClick={onClose} />
             <SidebarLink href="/api/content/downloads/room-bookings.csv" label="ข้อมูลโจทย์ 2: room-bookings.csv" external onClick={onClose} />
             <SidebarLink href="/api/content/downloads/grants-raw.txt" label="ข้อความดิบโจทย์ 3" external onClick={onClose} />
             <SidebarLink href="https://github.com/babankbro/service-guide-template" label="Template โจทย์ 1 (GitHub)" external onClick={onClose} />

@@ -35,7 +35,7 @@ git push -u origin main
 
 ## ขั้นที่ 3 · Deploy ที่ Vercel
 
-1. `vercel.com` → Add New → Project → เลือก repo
+1. `vercel.com` → Create New → Project → Import ที่ repo
 2. โจทย์ 3 ตั้ง Root Directory เป็น `web`
 3. กด Deploy
 

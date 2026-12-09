@@ -1,5 +1,6 @@
 import {
   CalendarClock,
+  CloudUpload,
   Compass,
   GitBranch,
   MessageSquareText,
@@ -12,6 +13,7 @@ import {
 
 const ICONS: Record<string, LucideIcon> = {
   CalendarClock,
+  CloudUpload,
   Compass,
   GitBranch,
   MessageSquareText,

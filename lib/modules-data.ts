@@ -17,7 +17,7 @@ export interface ModuleData {
   color: string;
 }
 
-// 8 บทเรียน เรียงตามลำดับที่ใช้ในช่วงบ่ายของวันที่ 1
+// 9 บทเรียน: 00–07 เรียงตามลำดับที่ใช้ในช่วงบ่ายของวันที่ 1 และ 08 คู่มือเสริม GitHub/Vercel
 export const modules: ModuleData[] = [
   {
     id: "00",
@@ -138,6 +138,21 @@ export const modules: ModuleData[] = [
     prompts: 0,
     icon: "Rocket",
     color: "rose",
+  },
+  {
+    id: "08",
+    time: "บทเสริม · ทบทวนได้ทุกเมื่อ",
+    titleTh: "คู่มือเสริม · GitHub, Vercel และการรันเว็บ",
+    titleEn: "Supplement · GitHub, Vercel and Running Sites",
+    description:
+      "ลำดับการกดทีละขั้นพร้อมภาพหน้าจอจริง: สร้าง repo นำไฟล์เข้า clone รันด้วย npx serve เชื่อม gh และสร้าง token นำขึ้น Vercel แล้วแก้เว็บ push และดูเว็บจริงเปลี่ยนเอง",
+    lo: "LO4",
+    evidence: ["gh auth status ขึ้นชื่อบัญชีของท่าน", "repo บน GitHub มีไฟล์ครบ ไม่มีไฟล์ลับ", "แก้ 1 จุด → push → เว็บ vercel.app เปลี่ยนเองภายใน 2 นาที"],
+    topics: ["gh repo create", "git add / commit / push", "git clone", "npx serve", "gh auth login", "Personal access token", "Vercel Import", "auto deploy"],
+    labTitle: "จาก repo ใหม่ถึงเว็บจริงที่อัปเดตเอง",
+    prompts: 6,
+    icon: "CloudUpload",
+    color: "teal",
   },
 ];
 
